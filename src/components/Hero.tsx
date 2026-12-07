@@ -9,8 +9,6 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface HeroProps {
   onProofClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
-  onBriefClick: () => void;
-  briefNotice: string | null;
 }
 
 function splitNameParts(fullName: string): { prefix: string; lastWord: string } {
@@ -24,7 +22,7 @@ function splitNameParts(fullName: string): { prefix: string; lastWord: string } 
   };
 }
 
-export function Hero({ onProofClick, onBriefClick, briefNotice }: HeroProps) {
+export function Hero({ onProofClick }: HeroProps) {
   const heroRef = useRef<HTMLElement>(null);
   const { prefix, lastWord } = splitNameParts(content.person.fullName);
 
@@ -143,40 +141,7 @@ export function Hero({ onProofClick, onBriefClick, briefNotice }: HeroProps) {
               <span>{content.hero.primaryCta}</span>
               <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
             </a>
-
-            <button
-              type="button"
-              onClick={onBriefClick}
-              className="cursor-pointer text-left text-sm font-medium underline underline-offset-4 transition-colors sm:text-base"
-              style={{
-                color: 'var(--text)',
-                textDecorationColor: 'var(--blue)',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.color = 'var(--blue-bright)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.color = 'var(--text)';
-              }}
-            >
-              {content.hero.secondaryCta}
-            </button>
           </div>
-
-          {briefNotice && (
-            <p
-              role="status"
-              aria-live="polite"
-              className="mt-4 inline-block rounded-lg px-3 py-1.5 text-xs font-medium"
-              style={{
-                backgroundColor: 'var(--card)',
-                border: '1px solid var(--card-border)',
-                color: 'var(--muted)',
-              }}
-            >
-              {briefNotice}
-            </p>
-          )}
 
           {hasAnyContact && (
             <div className="hero-reveal mt-7 flex flex-wrap items-center gap-3">

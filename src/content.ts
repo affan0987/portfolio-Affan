@@ -20,17 +20,6 @@ export interface CaseFile {
   teaserAnswer?: string;
 }
 
-export interface BriefCard {
-  id: number;
-  label: string;
-  title: string;
-  summary?: string;
-  x?: string;
-  y?: string;
-  z?: string;
-  principles?: string[];
-}
-
 export const content = {
   person: {
     greeting: "Hello, I'm",
@@ -47,8 +36,6 @@ export const content = {
   nav: {
     brand: "Affan",
     proofLabel: "Proof",
-    briefButtonShort: "3-min brief",
-    briefButtonFull: "Short on time? Read the 3-minute version.",
   },
 
   hero: {
@@ -56,9 +43,6 @@ export const content = {
     teaserLine:
       "Three case files below. One I paused when the data said stop. Can you spot which?",
     primaryCta: "See the proof",
-    secondaryCta: "Short on time? Read the 3-minute version.",
-    secondaryCtaShort: "Read the 3-minute version",
-    proofStubLabel: "Case files 01–03 below (Stage 2)",
   },
 
   casesSection: {
@@ -257,68 +241,5 @@ export const content = {
     closingSubtitle:
       "Shaik Affan · Founder's Office Candidate · Based in Hyderabad.",
     backToTopLabel: "Back to top",
-  },
-
-  briefOverlay: {
-    triggerLabel: "Short on time? Read the 3-minute version.",
-    heading: "The 3-minute brief",
-    closeLabel: "Close 3-minute brief",
-    scrollHint: "Scroll vertically or use Previous / Next",
-    xyzLabels: {
-      x: "Accomplished (X)",
-      y: "Measured by (Y)",
-      z: "By doing (Z)",
-    },
-    cards: [
-      {
-        id: 1,
-        label: "01 / Who",
-        title: "Affan, Hyderabad",
-        summary:
-          "BBA (CGPA 8.18). Ex-TCS Process Associate (Feb to Sep 2026). Looking for a Founder's Office role.",
-      },
-      {
-        id: 2,
-        label: "02 / Healthcare",
-        title: "Community Healthcare",
-        x: "Cut reporting friction for ASHA health workers.",
-        y: "About 10 to 8 minutes per cycle.",
-        z: "Led the team (chosen by teammates), designed one shared template, documented it in a team memo.",
-      },
-      {
-        id: 3,
-        label: "03 / Local Market",
-        title: "Local Market",
-        x: "Built a 551-member farmer price community and tested before building.",
-        y: "551 members, prices shared daily since 2024; 4 nurseries doubted a website (a logged growth failure); website 20 to 30 visitors, no revenue.",
-        z: "Owned vision, strategy and client conversations (my friend runs execution); argued for WhatsApp-first.",
-      },
-      {
-        id: 4,
-        label: "04 / Feesly",
-        title: "Feesly",
-        x: "Tested whether tutors needed a fee-tracking app, then paused it.",
-        y: "10 pitched, 4 interested, 1 active user (free plan).",
-        z: "Built a working app, met teachers in person, paused instead of sinking months.",
-      },
-      {
-        id: 5,
-        label: "05 / Outreach",
-        title: "Pileru outreach (2024)",
-        x: "Took ownership of a school and its surrounding area for a student event.",
-        y: "About 700 total attendance (about 100 approached by me, an estimate).",
-        z: "Approached students face to face, on themes they related to.",
-      },
-      {
-        id: 6,
-        label: "06 / How I work & Contact",
-        title: "How I work",
-        principles: [
-          "Test before building",
-          "Own the part you can measure",
-          "Report failures honestly",
-        ],
-      },
-    ] as BriefCard[],
   },
 } as const;

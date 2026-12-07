@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -6,15 +6,12 @@ import { ScrollProgress } from './components/ScrollProgress';
 import { FloatingNav } from './components/FloatingNav';
 import { Hero } from './components/Hero';
 import { CaseFilesSection } from './components/CaseFilesSection';
-import { BriefOverlay } from './components/BriefOverlay';
 import { RestOfPage } from './components/RestOfPage';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function App() {
   const lenisRef = useRef<Lenis | null>(null);
-  const lastTriggerRef = useRef<HTMLElement | null>(null);
-  const [isBriefOpen, setIsBriefOpen] = useState(false);
 
   useEffect(() => {
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -69,56 +66,18 @@ export function App() {
     }
   };
 
-  const handleOpenBrief = useCallback((triggerEl?: HTMLElement | null) => {
-    lastTriggerRef.current =
-      triggerEl ?? (document.activeElement as HTMLElement | null);
-    setIsBriefOpen(true);
-  }, []);
-
-  const handleCloseBrief = useCallback(() => {
-    setIsBriefOpen(false);
-    requestAnimationFrame(() => {
-      lastTriggerRef.current?.focus();
-    });
-  }, []);
-
-  const handleStopLenis = useCallback(() => {
-    lenisRef.current?.stop();
-  }, []);
-
-  const handleStartLenis = useCallback(() => {
-    lenisRef.current?.start();
-  }, []);
-
   return (
     <div className="min-h-screen" style={{ backgroundColor: 'var(--bg)' }}>
       <ScrollProgress />
-      <FloatingNav
-        onProofClick={handleProofClick}
-        onBriefClick={() => handleOpenBrief()}
-      />
+      <FloatingNav onProofClick={handleProofClick} />
 
       <main>
-        <Hero
-          onProofClick={handleProofClick}
-          onBriefClick={() => handleOpenBrief()}
-          briefNotice={null}
-        />
+        <Hero onProofClick={handleProofClick} />
 
         <CaseFilesSection onScrollToCase={scrollToElementById} />
 
-        <RestOfPage
-          onOpenBrief={handleOpenBrief}
-          onScrollToTop={handleScrollToTop}
-        />
+        <RestOfPage onScrollToTop={handleScrollToTop} />
       </main>
-
-      <BriefOverlay
-        isOpen={isBriefOpen}
-        onClose={handleCloseBrief}
-        onStopLenis={handleStopLenis}
-        onStartLenis={handleStartLenis}
-      />
     </div>
   );
 }

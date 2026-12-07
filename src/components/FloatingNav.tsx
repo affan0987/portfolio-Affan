@@ -3,10 +3,9 @@ import { content } from '../content';
 
 interface FloatingNavProps {
   onProofClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
-  onBriefClick: () => void;
 }
 
-export function FloatingNav({ onProofClick, onBriefClick }: FloatingNavProps) {
+export function FloatingNav({ onProofClick }: FloatingNavProps) {
   const hasLinkedin = Boolean(content.contact.linkedin.trim());
   const hasEmail = Boolean(content.contact.email.trim());
 
@@ -39,15 +38,6 @@ export function FloatingNav({ onProofClick, onBriefClick }: FloatingNavProps) {
           style={{ backgroundColor: 'var(--card-border)' }}
         />
 
-        <a
-          href="#proof"
-          onClick={onProofClick}
-          className="px-2 py-1 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors hover:opacity-80"
-          style={{ color: 'var(--muted)' }}
-        >
-          {content.nav.proofLabel}
-        </a>
-
         {hasLinkedin && (
           <a
             href={content.contact.linkedin}
@@ -72,11 +62,10 @@ export function FloatingNav({ onProofClick, onBriefClick }: FloatingNavProps) {
           </a>
         )}
 
-        <button
-          type="button"
-          onClick={onBriefClick}
-          aria-label={content.nav.briefButtonFull}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors"
+        <a
+          href="#proof"
+          onClick={onProofClick}
+          className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-white transition-colors"
           style={{ backgroundColor: 'var(--blue)' }}
           onMouseEnter={(e) => {
             e.currentTarget.style.backgroundColor = 'var(--blue-bright)';
@@ -85,9 +74,9 @@ export function FloatingNav({ onProofClick, onBriefClick }: FloatingNavProps) {
             e.currentTarget.style.backgroundColor = 'var(--blue)';
           }}
         >
-          <span>{content.nav.briefButtonShort}</span>
+          <span>{content.nav.proofLabel}</span>
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </button>
+        </a>
       </nav>
     </header>
   );

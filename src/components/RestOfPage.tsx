@@ -2,17 +2,16 @@ import { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { ArrowUp, ArrowUpRight, FileText, Linkedin, Mail } from 'lucide-react';
+import { ArrowUp, FileText, Linkedin, Mail } from 'lucide-react';
 import { content } from '../content';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface RestOfPageProps {
-  onOpenBrief: (triggerEl?: HTMLElement | null) => void;
   onScrollToTop: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
-export function RestOfPage({ onOpenBrief, onScrollToTop }: RestOfPageProps) {
+export function RestOfPage({ onScrollToTop }: RestOfPageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const hasEmail = Boolean(content.contact.email.trim());
@@ -274,22 +273,6 @@ export function RestOfPage({ onOpenBrief, onScrollToTop }: RestOfPageProps) {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={(e) => onOpenBrief(e.currentTarget)}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium text-white transition-colors sm:text-base"
-                style={{ backgroundColor: 'var(--blue-bright)' }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = 'var(--blue)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = 'var(--blue-bright)';
-                }}
-              >
-                <span>{content.briefOverlay.triggerLabel}</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-
               {hasEmail && (
                 <a
                   href={`mailto:${content.contact.email}`}
