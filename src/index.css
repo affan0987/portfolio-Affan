@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #EBEBEB;
+  --bg-light: #F1F1F1;
+  --card: #EFEFEF;
+  --card-border: #DADADA;
+  --sage: #A0A899;
+  --sage-light: #ACB2A4;
+  --sage-deep: #98A093;
+  --blue: #204EC6;
+  --blue-bright: #2B5DE0;
+  --dark: #2C2D2F;
+  --dark-card: #13181C;
+  --text: #0A0A0A;
+  --muted: #4A4A4A;
+
+  --font-display: 'Sora', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans-body {
+  font-family: var(--font-sans);
+}
+
+.vertical-tagline {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.scroll-progress-bar {
+  will-change: transform;
+  transform-origin: left center;
+}
